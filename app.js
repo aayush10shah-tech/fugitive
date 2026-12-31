@@ -86,7 +86,7 @@ function draw() {
   $('big').textContent = year === 0 ? (pic.id === 'bedroom' ? 'As Van Gogh painted it' : 'New') : pic.id === 'bedroom' && Math.abs(year - HISTORY) < 2 ? '138 years later: today' : `After ${words}`;
   [...document.querySelectorAll('.row i')].forEach((e, i) => { const p = pic.parts[i]; const now = p.end ? p.end.map((v, j) => F.unKs(F.ks(v) + s[i] * (F.ks(p.colour[j]) - F.ks(v)))) : p.colour.map((v) => F.unKs(F.ks(v) * s[i])); e.style.setProperty('--n', cssOf(now)); });
   const gone = pic.parts.filter((p, i) => { const t = own(p); return t && year >= t; }).length, can = pic.parts.filter((p) => when(p)).length;
-  $('say').textContent = pic.id === 'bedroom' ? (year === 0 ? 'He wrote that the walls were pale violet.' : s[0] > 0.5 ? 'The red in the walls is going, and blue is what stays.' : off > 0.5 ? 'On the right, the red has gone from the walls. On the left, card kept the light off.' : 'The red has gone from the walls. Slide the mat off to see what they were.')
+  $('say').textContent = pic.id === 'bedroom' ? (year === 0 ? 'He wrote that the walls were pale violet.' : s[0] > 0.5 ? 'The red in the walls is going, and blue is what stays.' : off > 0.5 ? 'On the right, the red has gone from the walls. On the left is a guess at how they looked before.' : 'The red has gone from the walls. Slide the mat off to see what they were.')
     : year === 0 ? 'Press Play, or drag the years.' : gone === 0 ? 'No visible change yet.' : gone === can ? (Math.max(...s.filter((_, i) => when(pic.parts[i]))) < 0.05 ? 'Almost all the colour that can fade has gone.' : 'Every colour that can fade has visibly changed.') : `${gone} of ${can} colours have visibly changed.`;
 }
 function rows() {
