@@ -73,6 +73,7 @@ function sample() { // a drawing made of pen strokes, always the same one
 const nowC = $('now'), thenC = $('then'); let buffer = null;
 function show(p, at = 0) {
   pic = p; for (const c of [nowC, thenC]) { c.width = p.w; c.height = p.h; }
+  $('pic').style.setProperty('--edge', p.id === 'bedroom' ? '55%' : '26%'); // on the Bedroom the edge falls on bare wall, where violet meets blue
   thenC.getContext('2d').putImageData(new ImageData(p.start, p.w, p.h), 0, 0); buffer = new ImageData(p.w, p.h);
   $('title').textContent = p.title; rows(); setYear(at);
 }
@@ -82,10 +83,10 @@ function draw() {
   const s = shares(); pic.draw(s, buffer.data); nowC.getContext('2d').putImageData(buffer, 0, 0);
   const words = F.yearsInWords(year), x = year === 0 ? 0 : toX(year);
   $('rows').style.setProperty('--x', `${100 * x}%`); $('years').setAttribute('aria-valuetext', year === 0 ? 'New' : words);
-  $('big').textContent = year === 0 ? (pic.id === 'bedroom' ? 'As Van Gogh painted it' : 'New') : pic.id === 'bedroom' && Math.abs(year - HISTORY) < 1 ? '138 years later: today' : `After ${words}`;
+  $('big').textContent = year === 0 ? (pic.id === 'bedroom' ? 'As Van Gogh painted it' : 'New') : pic.id === 'bedroom' && Math.abs(year - HISTORY) < 2 ? '138 years later: today' : `After ${words}`;
   [...document.querySelectorAll('.row i')].forEach((e, i) => { const p = pic.parts[i]; const now = p.end ? p.end.map((v, j) => F.unKs(F.ks(v) + s[i] * (F.ks(p.colour[j]) - F.ks(v)))) : p.colour.map((v) => F.unKs(F.ks(v) * s[i])); e.style.setProperty('--n', cssOf(now)); });
   const gone = pic.parts.filter((p, i) => { const t = own(p); return t && year >= t; }).length, can = pic.parts.filter((p) => when(p)).length;
-  $('say').textContent = pic.id === 'bedroom' ? (year === 0 ? 'He wrote that the walls were pale violet.' : s[0] > 0.5 ? 'The red in the walls is going, and blue is what stays.' : 'The red has gone from the walls. The mat kept the light off this strip.')
+  $('say').textContent = pic.id === 'bedroom' ? (year === 0 ? 'He wrote that the walls were pale violet.' : s[0] > 0.5 ? 'The red in the walls is going, and blue is what stays.' : off > 0.5 ? 'On the right, the red has gone from the walls. On the left, card kept the light off.' : 'The red has gone from the walls. Slide the mat off to see what they were.')
     : year === 0 ? 'Press Play, or drag the years.' : gone === 0 ? 'No visible change yet.' : gone === can ? (Math.max(...s.filter((_, i) => when(pic.parts[i]))) < 0.05 ? 'Almost all the colour that can fade has gone.' : 'Every colour that can fade has visibly changed.') : `${gone} of ${can} colours have visibly changed.`;
 }
 function rows() {
@@ -93,7 +94,7 @@ function rows() {
   bars();
 }
 function bars() {
-  document.querySelectorAll('.track').forEach((el, i) => { const t = when(pic.parts[i]), b = el.querySelector('b'), z = t ? toX(t[2]) : 0; b.hidden = !t; const m = el.querySelector('input'); m.hidden = !t; m.setAttribute('aria-valuetext', F.yearsInWords(own(pic.parts[i]))); el.querySelector('u').textContent = range(t); el.style.setProperty('--a', `${t ? 100 * toX(t[0]) : 0}%`); el.style.setProperty('--z', `${100 * z}%`); const u = el.querySelector('u'); el.classList.toggle('flip', !!t && el.clientWidth * (1 - z) < u.offsetWidth + 10); });
+  document.querySelectorAll('.track').forEach((el, i) => { const t = when(pic.parts[i]), b = el.querySelector('b'), z = t ? toX(t[2]) : 0; b.hidden = !t; const m = el.querySelector('input'); m.hidden = !t; m.setAttribute('aria-valuetext', F.yearsInWords(own(pic.parts[i]))); el.querySelector('u').textContent = !t && pic.parts[i].label ? 'not changed here' : range(t); el.style.setProperty('--a', `${t ? 100 * toX(t[0]) : 0}%`); el.style.setProperty('--z', `${100 * z}%`); const u = el.querySelector('u'); el.classList.toggle('flip', !!t && el.clientWidth * (1 - z) < u.offsetWidth + 10); });
   ways(); paint();
 }
 function ways() {
@@ -110,7 +111,7 @@ function ways() {
 
 // ---- the mat ----
 let off = 0; const mat = $('mat');
-function setMat(v, glide = false) { off = Math.min(1, Math.max(0, v)); mat.classList.toggle('glide', glide); mat.style.setProperty('--off', off); mat.dataset.off = off > 0.97 ? 1 : 0; $('grip').setAttribute('aria-valuenow', Math.round(100 * off)); $('grip').setAttribute('aria-valuetext', off > 0.5 ? 'Lifted: the strip it protected is showing' : 'Covering the left strip'); $('lift').textContent = off > 0.5 ? 'Put the mat back' : 'Slide the mat off'; }
+function setMat(v, glide = false) { off = Math.min(1, Math.max(0, v)); mat.classList.toggle('glide', glide); mat.style.setProperty('--off', off); mat.dataset.off = off > 0.97 ? 1 : 0; $('grip').setAttribute('aria-valuenow', Math.round(100 * off)); $('grip').setAttribute('aria-valuetext', off > 0.5 ? 'Lifted: the part it protected is showing' : 'Covering the left side'); $('lift').textContent = off > 0.5 ? 'Put the mat back' : 'Slide the mat off'; if (pic) paint(); }
 $('lift').onclick = () => setMat(off > 0.5 ? 0 : 1, true);
 $('grip').onpointerdown = (e) => { e.preventDefault(); const w = mat.offsetWidth, x0 = e.clientX, o0 = off, g = $('grip'); g.setPointerCapture(e.pointerId); g.onpointermove = (m) => setMat(o0 - (m.clientX - x0) / w); g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; }; };
 $('grip').onkeydown = (e) => { const d = { ArrowLeft: 0.1, ArrowRight: -0.1, Home: 1, End: -1 }[e.key]; if (d) { e.preventDefault(); setMat(off + d); } };

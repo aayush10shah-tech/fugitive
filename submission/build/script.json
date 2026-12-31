@@ -1,0 +1,27 @@
+[
+ {"scene": "title", "pre": 0.5, "lines": [["Fugitive.", 0.7]]},
+ {"scene": "gogh", "pre": 0.3, "lines": [
+  ["Van Gogh painted these walls violet. Light destroyed the red, and left them blue.", 0.4],
+  ["Conservators in Chicago proved it with a chip of paint. The side that faced the light was blue. The hidden side was still purple.", 0.7]]},
+ {"scene": "problem", "pre": 0.2, "lines": [
+  ["Painters call colours like that fugitive. And they aren't only in museums.", 0.3],
+  ["Most felt-tip pens, cheap inks and colour photo prints are in the group that fades fastest. That's the art on your fridge.", 0.7]]},
+ {"scene": "felt", "pre": 0.3, "lines": [
+  ["So hang a picture. Here's a felt-tip drawing, by a sunny window.", 0.4],
+  ["Now move the time. By a window, the first change can show in days.", 2.6],
+  ["In a real frame, a cardboard mat protects the edge. Slide it off, and you see what's been lost.", 1.6]]},
+ {"scene": "bars", "pre": 0.3, "lines": [
+  ["Each bar shows when a colour could first change, from soonest to latest. If you've tested a pen in your own window, move its marker.", 1.2]]},
+ {"scene": "help", "pre": 0.3, "lines": [
+  ["Then it shows what would help. Special glass buys a little time.", 0.5],
+  ["Moving it away from the window buys ten times more.", 1.4]]},
+ {"scene": "draw", "pre": 0.3, "lines": [
+  ["You can use a photo of your own work, or draw something here and hang it up.", 2.2]]},
+ {"scene": "how", "pre": 0.3, "lines": [
+  ["The light doses come from the Canadian Conservation Institute. The app matches all thirty times in its table, within a factor of one point four.", 0.4],
+  ["And with nothing tuned, it agrees with them on how long near-total fading takes.", 0.7]]},
+ {"scene": "end", "pre": 0.3, "lines": [
+  ["It's an estimate, not a museum test. And how much red Van Gogh used is my guess.", 0.4],
+  ["This was made with Claude Code, and this voice is synthetic.", 0.4],
+  ["See what your art will lose, while you can still save it.", 1.2]]}
+]
